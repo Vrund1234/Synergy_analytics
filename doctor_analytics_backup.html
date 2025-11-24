@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <title>Doctor Performance Dashboard — Interactive HTML</title>
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+    <style>
+        :root {
+            --bg: #eef3f7;
+            --card: #ffffffcc;
+            --accent: #005f73;
+            --accent-light: #0a9396;
+            --muted: #6c7a86;
+            --panel-shadow: 0 8px 28px rgba(10, 20, 30, 0.08);
+            --radius: 14px;
+            font-family: Inter, "Segoe UI", Roboto, Arial, sans-serif;
+        }
+
+        body {
+            margin: 0;
+            padding: 24px;
+            background: linear-gradient(180deg, #f3f7f9 0%, #e8f1f6 100%);
+            color: #123;
+        }
+
+        .header {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+            margin-bottom: 24px;
+        }
+
+        .header img {
+            width: 420px;
+            max-width: 40%;
+            border-radius: 14px;
+            box-shadow: var(--panel-shadow);
+            opacity: 0.96;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 28px;
+            color: var(--accent);
+            font-weight: 700;
+            letter-spacing: -0.5px;
+        }
+
+        p.sub {
+            margin: 6px 0 0;
+            color: var(--muted);
+            font-size: 14px;
+        }
+
+        .controls {
+            margin-top: 18px;
+            display: flex;
+            gap: 16px;
+            align-items: center;
+        }
+
+        .card {
+            background: var(--card);
+            backdrop-filter: blur(6px);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--panel-shadow);
+            border: 1px solid #ffffff40;
+        }
+
+        .filters label {
+            font-size: 13px;
+            color: var(--muted);
+            font-weight: 500;
+        }
+
+        input[type="date"],
+        select {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: 1px solid #d8e3ea;
+            background: white;
+            font-size: 14px;
+        }
+
+        .action {
+            padding: 9px 16px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-weight: 600;
+            transition: 0.2s;
+        }
+
+        .action:hover {
+            background: var(--accent-light);
+            transform: translateY(-2px);
+        }
+
+        .summary {
+            display: flex;
+            gap: 14px;
+        }
+
+        .metric {
+            padding: 12px;
+            min-width: 140px;
+            border-radius: 12px;
+            background: linear-gradient(180deg, #ffffff, #f0f5f7);
+            box-shadow: var(--panel-shadow);
+            text-align: center;
+        }
+
+        .metric .num {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--accent);
+            margin-top: 2px;
+        }
+
+        /* GRID */
+        .grid {
+            display: grid;
+            gap: 18px;
+            grid-template-columns: 1fr 520px 420px;
+            align-items: start;
+        }
+
+        @media (max-width: 1200px) {
+            .grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header img {
+                display: none;
+            }
+        }
+
+        .panel h3 {
+            margin: 0 0 12px;
+            color: var(--accent);
+            font-size: 17px;
+            font-weight: 600;
+        }
+
+        .two-col {
+            display: flex;
+            gap: 16px;
+        }
+
+        /* TABLES */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+
+        th {
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            color: white;
+            text-align: left;
+            padding: 10px 12px;
+            font-weight: 600;
+            font-size: 13px;
+        }
+
+        td {
+            padding: 10px 12px;
+            border-bottom: 1px solid #e3ecef;
+            color: #223;
+        }
+
+        tr:hover td {
+            background: #f8fcfd;
+        }
+
+        /* TREEMAP */
+        .treemap {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            height: 280px;
+            align-content: flex-start;
+        }
+
+        .treemap .block {
+            border-radius: 10px;
+            color: white;
+            padding: 10px;
+            text-align: center;
+            font-size: 13px;
+            font-weight: 600;
+            box-shadow: var(--panel-shadow);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="header">
+        <div class="title">
+            <h1>Doctor Performance Analytics</h1>
+            <p class="sub">Interactive & filterable insights — backed by real-time performance metrics.</p>
+
+            <div class="controls">
+                <div class="filters row card" style="display:flex;gap:12px;align-items:center;">
+                    <label>Start</label>
+                    <input id="startDate" type="date" value="2023-11-21" />
+
+                    <label>End</label>
+                    <input id="endDate" type="date" value="2024-11-20" />
+
+                    <label>Dept</label>
+                    <select id="deptSelect">
+                        <option value="All">All</option>
+                        <option value="Orthopedics">Orthopedics</option>
+                        <option value="Cardiology">Cardiology</option>
+                        <option value="Neurology">Neurology</option>
+                        <option value="Radiology">Radiology</option>
+                        <option value="Pediatrics">Pediatrics</option>
+                    </select>
+
+                    <button id="applyBtn" class="action">Apply</button>
+                </div>
+
+                <div class="summary">
+                    <div class="metric">
+                        <div class="small">Total Clicks</div>
+                        <div id="totalClicks" class="num">52K</div>
+                        <div class="muted">Clicks</div>
+                    </div>
+                    <div class="metric">
+                        <div class="small">Impressions</div>
+                        <div id="totalImpr" class="num">1M</div>
+                        <div class="muted">Views</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IMAGE -->
+        <img src="/mnt/data/synergy_2_professional.png" alt="dashboard art" />
+    </div>
+
+    <!-- GRID LAYOUT -->
+    <div class="grid">
+
+        <!-- LEFT -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="panel card">
+                <h3>Patient Volume by Doctor</h3>
+                <canvas id="barDoctors" height="360"></canvas>
+            </div>
+
+            <div class="two-col">
+                <div class="panel card" style="flex:1;">
+                    <h3>Appointment Efficiency Trends</h3>
+                    <canvas id="lineAppt" height="200"></canvas>
+                </div>
+
+                <div class="panel card" style="width:420px;">
+                    <h3>Patient Satisfaction</h3>
+                    <div style="display:flex;gap:16px;justify-content:center;">
+                        <div style="width:150px;">
+                            <canvas id="doughnutOverall" height="160"></canvas>
+                            <div class="small" style="text-align:center;">Overall</div>
+                        </div>
+                        <div style="width:150px;">
+                            <canvas id="doughnutComm" height="160"></canvas>
+                            <div class="small" style="text-align:center;">Communication</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- MIDDLE -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="panel card">
+                <h3>Doctor Rankings</h3>
+                <div style="max-height:260px;overflow:auto;">
+                    <table id="ranksTable">
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Doctor</th>
+                                <th>Patients</th>
+                                <th>Rating</th>
+                                <th>Revenue</th>
+                                <th>Wait Time</th>
+                            </tr>
+                        </thead>
+                        <tbody></tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="panel card">
+                <h3>Top Pages & Queries</h3>
+                <div style="display:flex;gap:20px;">
+                    <div style="flex:1;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Page</th>
+                                    <th>Clicks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pagesList"></tbody>
+                        </table>
+                    </div>
+                    <div style="flex:1;">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Query</th>
+                                    <th>Clicks</th>
+                                </tr>
+                            </thead>
+                            <tbody id="queriesList"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT -->
+        <div style="display:flex;flex-direction:column;gap:16px;">
+            <div class="panel card">
+                <h3>Revenue by Department</h3>
+                <div id="treemap" class="treemap"></div>
+            </div>
+
+            <div class="panel card">
+                <h3>Department Snapshot</h3>
+                <img src="/mnt/data/synergy_3.png" style="width:100%;border-radius:12px;" />
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <div style="margin-top:22px;font-size:13px;color:var(--muted);text-align:center;">
+        Dashboard uses mock sample data — replace <b>rawData</b> to make it production-ready.
+    </div>
+
+    <script>
+        /*** ------------ RAW DATA (unchanged) ---------------- ***/
+        const rawData = [
+            { doctor: "Michael Muldoon", dept: "Orthopedics", patients: 1130, clicks: 1130, impressions: 11055, rating: 4.8, revenue: 11055, wait: 16.7, date: "2024-05-12" },
+            { doctor: "Rina Jain", dept: "Cardiology", patients: 635, clicks: 635, impressions: 5466, rating: 4.8, revenue: 5466, wait: 13.6, date: "2024-06-10" },
+            { doctor: "Tal S. David", dept: "Orthopedics", patients: 537, clicks: 537, impressions: 10674, rating: 4.5, revenue: 10674, wait: 43.6, date: "2024-07-02" },
+            { doctor: "Gavin Kolodge", dept: "Neurology", patients: 496, clicks: 496, impressions: 2959, rating: 5.1, revenue: 2959, wait: 61.9, date: "2024-04-12" },
+            { doctor: "Pascual Dutton", dept: "Cardiology", patients: 398, clicks: 398, impressions: 4162, rating: 4.4, revenue: 4162, wait: 49.7, date: "2024-09-01" },
+            { doctor: "Michael A. Sirota", dept: "Radiology", patients: 342, clicks: 342, impressions: 2653, rating: 4.4, revenue: 2653, wait: 32.3, date: "2024-03-20" },
+            { doctor: "Jerrick Robker", dept: "Orthopedics", patients: 340, clicks: 340, impressions: 1366, rating: 4.3, revenue: 1366, wait: 42.8, date: "2024-02-11" },
+            { doctor: "Daniel S. Brereton", dept: "Pediatrics", patients: 325, clicks: 325, impressions: 4923, rating: 4.3, revenue: 4923, wait: 50.0, date: "2024-08-05" },
+            { doctor: "Michael R. Lenihan", dept: "Cardiology", patients: 285, clicks: 285, impressions: 4572, rating: 4.3, revenue: 4572, wait: 40.6, date: "2024-01-19" },
+            { doctor: "M. Lucius Porter", dept: "Neurology", patients: 280, clicks: 280, impressions: 5140, rating: 4.4, revenue: 5140, wait: 43.6, date: "2024-11-04" },
+            { doctor: "David J. Burn", dept: "Pediatrics", patients: 275, clicks: 275, impressions: 2253, rating: 4.2, revenue: 2253, wait: 12.5, date: "2024-10-02" },
+        ];
+
+        const topPages = [
+            { page: "https://synergysmg.com/", clicks: 14894 },
+            { page: "/find-a-location/", clicks: 2412 },
+            { page: "/low-back-pain/", clicks: 2100 },
+            { page: "/specialist/michael-muldoon-md/", clicks: 1916 },
+            { page: "/specialist/scot-a-youngblood-md/", clicks: 1528 },
+        ];
+
+        const topQueries = [
+            { q: "synergy orthopedics", clicks: 6579 },
+            { q: "synergy orthopedics san diego", clicks: 1307 },
+            { q: "synergy orthopedic specialists", clicks: 764 },
+            { q: "synergy ortho", clicks: 396 },
+            { q: "synergy orthopedic", clicks: 364 },
+        ];
+
+        const revenueByDept = [
+            { dept: "Cardiology", value: 1200000 },
+            { dept: "Orthopedics", value: 950000 },
+            { dept: "Neurology", value: 780000 },
+            { dept: "Radiology", value: 450000 },
+            { dept: "Pediatrics", value: 450000 },
+        ];
+
+        /*** ------------ FILTERING ---------------- ***/
+        function parseDate(s) { return new Date(s); }
+        function inDateRange(item, start, end) {
+            const d = parseDate(item.date);
+            return d >= start && d <= end;
+        }
+
+        document.getElementById("applyBtn").onclick = applyFilters;
+
+        function applyFilters() {
+            const s = new Date(document.getElementById('startDate').value);
+            const e = new Date(document.getElementById('endDate').value);
+            const dept = document.getElementById('deptSelect').value;
+
+            let filtered = rawData.filter(r => inDateRange(r, s, e));
+            if (dept !== "All") filtered = filtered.filter(r => r.dept === dept);
+
+            updateDashboard(filtered);
+        }
+
+        /*** ------------ CHART SETUP ---------------- ***/
+        let barChart, lineChart, donutOverall, donutComm;
+        createCharts();
+        updateDashboard(rawData);
+
+        function createCharts() {
+            barChart = new Chart(document.getElementById('barDoctors'), {
+                type: 'bar',
+                data: { labels: [], datasets: [{ label: 'Patients', data: [], borderRadius: 8 }] },
+                options: {
+                    indexAxis: "y",
+                    plugins: { legend: { display: false } },
+                    scales: { x: { beginAtZero: true } }
+                }
+            });
+
+            lineChart = new Chart(document.getElementById('lineAppt'), {
+                type: "line",
+                data: {
+                    labels: [], datasets: [
+                        { label: "Current Year", data: [], borderWidth: 2, tension: 0.3 },
+                        { label: "Last Year", data: [], borderWidth: 2, tension: 0.3 }
+                    ]
+                },
+                options: { plugins: { legend: { position: "bottom" } } }
+            });
+
+            donutOverall = new Chart(document.getElementById('doughnutOverall'), {
+                type: "doughnut",
+                data: { labels: ["Satisfied", "Dissatisfied"], datasets: [{ data: [92, 8] }] },
+                options: { cutout: "70%", plugins: { legend: { position: "bottom" } } }
+            });
+
+            donutComm = new Chart(document.getElementById('doughnutComm'), {
+                type: "doughnut",
+                data: { labels: ["Excellent", "Needs Improvement"], datasets: [{ data: [88, 12] }] },
+                options: { cutout: "70%", plugins: { legend: { position: "bottom" } } }
+            });
+        }
+
+        /*** ------------ UPDATE DASHBOARD ---------------- ***/
+        function updateDashboard(data) {
+            document.getElementById('totalClicks').textContent =
+                formatNumber(data.reduce((s, r) => s + r.clicks, 0));
+            document.getElementById('totalImpr').textContent =
+                formatNumber(data.reduce((s, r) => s + r.impressions, 0));
+
+            const doctorMap = {};
+
+            data.forEach(r => {
+                if (!doctorMap[r.doctor]) doctorMap[r.doctor] = { ...r };
+                else {
+                    doctorMap[r.doctor].patients += r.patients;
+                    doctorMap[r.doctor].clicks += r.clicks;
+                    doctorMap[r.doctor].revenue += r.revenue;
+                    doctorMap[r.doctor].impressions += r.impressions;
+                }
+            });
+
+            const sorted = Object.values(doctorMap).sort((a, b) => b.patients - a.patients);
+
+            populateTable(sorted);
+            updateBarChart(sorted);
+            updateLineChart();
+            populateLists();
+            drawTreemap(revenueByDept);
+        }
+
+        /*** ------------ HELPERS ---------------- ***/
+        function formatNumber(n) {
+            return n >= 1000 ? (n / 1000).toFixed(1) + "K" : n;
+        }
+
+        function populateTable(arr) {
+            const tbody = document.querySelector("#ranksTable tbody");
+            tbody.innerHTML = "";
+            arr.forEach((d, i) => {
+                tbody.innerHTML += `
+      <tr>
+        <td>${i + 1}</td>
+        <td>${d.doctor}</td>
+        <td>${d.patients}</td>
+        <td>${d.rating.toFixed(1)}</td>
+        <td>$${d.revenue.toLocaleString()}</td>
+        <td>${d.wait}</td>
+      </tr>`;
+            });
+        }
+
+        function updateBarChart(arr) {
+            barChart.data.labels = arr.map(d => d.doctor);
+            barChart.data.datasets[0].data = arr.map(d => d.patients);
+            barChart.data.datasets[0].backgroundColor = arr.map((_, i) =>
+                `hsl(${200 + i * 8}, 55%, 55%)`);
+            barChart.update();
+        }
+
+        function updateLineChart() {
+            const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+            const mock1 = months.map((_, i) => 50 + i * 12 + Math.random() * 12);
+            const mock2 = months.map((_, i) => 40 + i * 10 + Math.random() * 12);
+
+            lineChart.data.labels = months;
+            lineChart.data.datasets[0].data = mock1;
+            lineChart.data.datasets[1].data = mock2;
+            lineChart.update();
+        }
+
+        function populateLists() {
+            const p = document.getElementById("pagesList");
+            p.innerHTML = "";
+            topPages.forEach(x => {
+                p.innerHTML += `<tr><td>${x.page}</td><td>${x.clicks}</td></tr>`;
+            });
+
+            const q = document.getElementById("queriesList");
+            q.innerHTML = "";
+            topQueries.forEach(x => {
+                q.innerHTML += `<tr><td>${x.q}</td><td>${x.clicks}</td></tr>`;
+            });
+        }
+
+        function drawTreemap(items) {
+            const box = document.getElementById("treemap");
+            box.innerHTML = "";
+
+            const total = items.reduce((s, x) => s + x.value, 0);
+
+            items.forEach(item => {
+                const w = (item.value / total) * 100;
+                const div = document.createElement("div");
+                div.className = "block";
+                div.style.width = `calc(${w}% - 6px)`;
+                div.style.background = `linear-gradient(135deg, ${randomColor()}, ${randomColor()})`;
+                div.textContent = `${item.dept}`;
+                box.appendChild(div);
+            });
+        }
+
+        function randomColor() {
+            return `hsl(${Math.random() * 360}, 55%, 55%)`;
+        }
+    </script>
+
+</body>
+
+</html>
