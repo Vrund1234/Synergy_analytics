@@ -42,6 +42,15 @@
             background: transparent;
         }
 
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
         ::-webkit-scrollbar-thumb {
             background: #94a3b8;
             border-radius: 3px;
@@ -51,6 +60,28 @@
             background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(12px);
         }
+
+        /* Sidebar Minimize Styles */
+        aside {
+            transition: width 0.3s ease;
+        }
+
+        aside.collapsed {
+            width: 5rem;
+        }
+
+        aside.collapsed .sidebar-text,
+        aside.collapsed .logo-text {
+            display: none;
+        }
+
+        .toggle-sidebar-btn {
+            transition: transform 0.3s ease;
+        }
+
+        aside.collapsed .toggle-sidebar-btn {
+            transform: rotate(180deg);
+        }
     </style>
 </head>
 
@@ -58,7 +89,7 @@
 
     <!-- Sidebar (Dark Theme) -->
     <aside class="w-64 bg-slate-900 text-white flex-shrink-0 flex flex-col z-20 shadow-2xl">
-        <div class="p-6 border-b border-slate-800">
+        <div class="p-6 border-b border-slate-800 flex items-center justify-between">
             <h1 class="text-xl font-bold tracking-tight flex items-center gap-3">
                 <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center text-white shadow-glow">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -67,8 +98,16 @@
                         </path>
                     </svg>
                 </div>
-                <span class="text-white">Synergy</span><span class="text-indigo-400">Analytics</span>
+                <span class="logo-text"><span class="text-white">Synergy</span><span
+                        class="text-indigo-400">Analytics</span></span>
             </h1>
+            <button id="toggleSidebarBtn"
+                class="toggle-sidebar-btn p-2 hover:bg-slate-800 rounded-lg transition-colors flex-shrink-0"
+                title="Toggle Sidebar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path>
+                </svg>
+            </button>
         </div>
         <nav class="flex-1 p-4 space-y-2">
             <a href="index.html"
@@ -78,7 +117,7 @@
                         d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
                     </path>
                 </svg>
-                Executive Overview
+                <span class="sidebar-text">Executive Overview</span>
             </a>
             <a href="doctor_analytics.html"
                 class="flex items-center px-4 py-3 text-sm font-medium text-slate-400 hover:bg-slate-800 hover:text-white rounded-xl transition-all">
@@ -87,7 +126,7 @@
                         d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
                     </path>
                 </svg>
-                Doctor Analytics
+                <span class="sidebar-text">Doctor Analytics</span>
             </a>
         </nav>
         <div class="p-4 border-t border-slate-800">
@@ -287,6 +326,28 @@
     </main>
 
     <script src="script.js"></script>
+    <script>
+        // Sidebar minimize functionality
+        document.addEventListener('DOMContentLoaded', function () {
+            const sidebar = document.querySelector('aside');
+            const toggleBtn = document.getElementById('toggleSidebarBtn');
+
+            if (sidebar && toggleBtn) {
+                // Load saved state
+                const isCollapsed = localStorage.getItem('sidebarCollapsed') === 'true';
+                if (isCollapsed) {
+                    sidebar.classList.add('collapsed');
+                }
+
+                // Toggle sidebar
+                toggleBtn.addEventListener('click', function () {
+                    sidebar.classList.toggle('collapsed');
+                    const collapsed = sidebar.classList.contains('collapsed');
+                    localStorage.setItem('sidebarCollapsed', collapsed);
+                });
+            }
+        });
+    </script>
 </body>
 
 </html>
