@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Minimalist Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+        }
+
+        .minimal-card {
+            border: 1px solid #e5e7eb;
+            transition: all 0.2s ease;
+        }
+
+        .minimal-card:hover {
+            border-color: #3b82f6;
+            box-shadow: 0 1px 3px rgba(59, 130, 246, 0.1);
+        }
+
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f9fafb;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 3px;
+        }
+
+        .data-row {
+            transition: background-color 0.15s ease;
+        }
+
+        .data-row:hover {
+            background-color: #f9fafb;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen bg-white p-8">
+
+    <!-- Header -->
+    <div class="mb-8 pb-6 border-b border-gray-200">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-3xl font-light text-gray-900 mb-1">Minimalist Dashboard</h1>
+                <p class="text-sm text-gray-500">Executive Performance Overview</p>
+            </div>
+            <a href="index.html"
+                class="px-4 py-2 border border-gray-300 rounded-lg text-sm font-medium text-gray-700 hover:bg-gray-50 transition-colors">
+                ← Back
+            </a>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Total Clicks</p>
+            <p class="text-3xl font-semibold text-gray-900">52,000</p>
+            <p class="text-xs text-green-600 mt-2">↑ 12.5%</p>
+        </div>
+
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Impressions</p>
+            <p class="text-3xl font-semibold text-gray-900">1,000,000</p>
+            <p class="text-xs text-green-600 mt-2">↑ 5.2%</p>
+        </div>
+
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Avg CTR</p>
+            <p class="text-3xl font-semibold text-gray-900">5.2%</p>
+            <p class="text-xs text-green-600 mt-2">↑ 2.1%</p>
+        </div>
+
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <p class="text-xs font-semibold text-gray-500 uppercase tracking-wide mb-2">Top Doctor</p>
+            <p class="text-lg font-semibold text-gray-900">M. Muldoon</p>
+            <p class="text-xs text-gray-600 mt-2">1,130 clicks</p>
+        </div>
+    </div>
+
+    <!-- Main Content -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Doctors Performance Table -->
+        <div class="minimal-card p-6 rounded-lg bg-white lg:col-span-2">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Doctor Performance</h2>
+            <div class="overflow-x-auto">
+                <table class="w-full text-sm">
+                    <thead>
+                        <tr class="border-b border-gray-200">
+                            <th class="text-left py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                                #</th>
+                            <th class="text-left py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                                Doctor</th>
+                            <th
+                                class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                                Clicks</th>
+                            <th
+                                class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                                Impressions</th>
+                            <th
+                                class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                                CTR</th>
+                        </tr>
+                    </thead>
+                    <tbody id="doctorsTableMinimal" class="divide-y divide-gray-100">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Top Queries -->
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Top Queries</h2>
+            <div id="queriesListMinimal" class="space-y-3">
+            </div>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Clicks Chart -->
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Clicks by Doctor</h2>
+            <div class="h-64">
+                <canvas id="clicksChartMinimal"></canvas>
+            </div>
+        </div>
+
+        <!-- Cities Chart -->
+        <div class="minimal-card p-6 rounded-lg bg-white">
+            <h2 class="text-lg font-semibold text-gray-900 mb-4">Geographic Distribution</h2>
+            <div class="h-64">
+                <canvas id="citiesChartMinimal"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pages Table -->
+    <div class="minimal-card p-6 rounded-lg bg-white">
+        <h2 class="text-lg font-semibold text-gray-900 mb-4">Top Pages</h2>
+        <div class="overflow-x-auto">
+            <table class="w-full text-sm">
+                <thead>
+                    <tr class="border-b border-gray-200">
+                        <th class="text-left py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">Page
+                            URL</th>
+                        <th class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                            Clicks</th>
+                        <th class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">
+                            Impressions</th>
+                        <th class="text-right py-3 px-2 font-semibold text-gray-700 text-xs uppercase tracking-wide">CTR
+                        </th>
+                    </tr>
+                </thead>
+                <tbody id="pagesTableMinimal" class="divide-y divide-gray-100">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="dashboard_data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Configure Chart.js for minimal theme
+            Chart.defaults.color = '#6b7280';
+            Chart.defaults.borderColor = '#e5e7eb';
+            Chart.defaults.font.family = "'Inter', sans-serif";
+
+            // Clicks Chart - Horizontal Bars
+            const ctxClicks = document.getElementById('clicksChartMinimal').getContext('2d');
+            new Chart(ctxClicks, {
+                type: 'bar',
+                data: {
+                    labels: executiveData.topDoctors.slice(0, 7).map(d => d.name.split(' ').pop()),
+                    datasets: [{
+                        label: 'Clicks',
+                        data: executiveData.topDoctors.slice(0, 7).map(d => d.clicks),
+                        backgroundColor: '#3b82f6',
+                        borderRadius: 4,
+                        barThickness: 20,
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            padding: 10,
+                            cornerRadius: 6,
+                            titleColor: '#f3f4f6',
+                            bodyColor: '#f3f4f6'
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#6b7280' }
+                        },
+                        y: {
+                            grid: { display: false },
+                            ticks: { color: '#374151' }
+                        }
+                    }
+                }
+            });
+
+            // Cities Chart - Simple Bars
+            const ctxCities = document.getElementById('citiesChartMinimal').getContext('2d');
+            new Chart(ctxCities, {
+                type: 'bar',
+                data: {
+                    labels: executiveData.cities.map(c => c.name),
+                    datasets: [{
+                        label: 'Visits',
+                        data: executiveData.cities.map(c => c.visits),
+                        backgroundColor: '#9ca3af',
+                        borderRadius: 4,
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            padding: 10,
+                            cornerRadius: 6,
+                            titleColor: '#f3f4f6',
+                            bodyColor: '#f3f4f6'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            grid: { color: '#f3f4f6' },
+                            ticks: { color: '#6b7280' }
+                        },
+                        x: {
+                            grid: { display: false },
+                            ticks: { color: '#374151' }
+                        }
+                    }
+                }
+            });
+
+            // Populate Doctors Table
+            const tbody = document.getElementById('doctorsTableMinimal');
+            tbody.innerHTML = executiveData.topDoctors.map(d => {
+                const ctr = ((d.clicks / d.imp) * 100).toFixed(1);
+                return `
+                    <tr class="data-row">
+                        <td class="py-3 px-2 text-gray-500 font-medium">${d.rank}</td>
+                        <td class="py-3 px-2 text-gray-900 font-medium">${d.name}</td>
+                        <td class="py-3 px-2 text-right text-gray-900">${d.clicks.toLocaleString()}</td>
+                        <td class="py-3 px-2 text-right text-gray-600">${d.imp.toLocaleString()}</td>
+                        <td class="py-3 px-2 text-right text-gray-900 font-medium">${ctr}%</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Populate Queries List
+            const queriesList = document.getElementById('queriesListMinimal');
+            queriesList.innerHTML = executiveData.topQueries.slice(0, 6).map(q => {
+                return `
+                    <div class="py-2 border-b border-gray-100 last:border-0">
+                        <div class="flex justify-between items-center">
+                            <span class="text-sm text-gray-900 truncate">${q.query}</span>
+                            <span class="text-sm text-gray-900 font-semibold ml-2">${q.clicks.toLocaleString()}</span>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Populate Pages Table
+            const pagesTable = document.getElementById('pagesTableMinimal');
+            pagesTable.innerHTML = executiveData.topPages.map(p => {
+                const ctr = ((p.clicks / p.imp) * 100).toFixed(1);
+                return `
+                    <tr class="data-row">
+                        <td class="py-3 px-2 text-gray-900 font-medium">${p.url}</td>
+                        <td class="py-3 px-2 text-right text-gray-900">${p.clicks.toLocaleString()}</td>
+                        <td class="py-3 px-2 text-right text-gray-600">${p.imp.toLocaleString()}</td>
+                        <td class="py-3 px-2 text-right text-gray-900 font-medium">${ctr}%</td>
+                    </tr>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+
+</html>

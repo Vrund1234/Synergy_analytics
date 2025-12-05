@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard Selector</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+        }
+
+        .dashboard-card {
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .dashboard-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        .preview-image {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            height: 200px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center p-8">
+
+    <div class="max-w-7xl w-full">
+        <!-- Header -->
+        <div class="text-center mb-12">
+            <h1 class="text-5xl font-bold text-white mb-4">Dashboard Variations</h1>
+            <p class="text-xl text-purple-100">Choose your preferred dashboard style</p>
+        </div>
+
+        <!-- Dashboard Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+
+            <!-- Original Dashboard -->
+            <a href="index.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-indigo-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2V6zM14 6a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2V6zM4 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2zM14 16a2 2 0 012-2h2a2 2 0 012 2v2a2 2 0 01-2 2h-2a2 2 0 01-2-2v-2z">
+                            </path>
+                        </svg>
+                        <p class="text-sm font-semibold text-gray-600">Original Design</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Executive Overview</h3>
+                    <p class="text-sm text-gray-600 mb-4">Clean slate design with sidebar navigation and 3-column layout
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">Light
+                            Theme</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full">Bar
+                            Charts</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Dark Mode Premium -->
+            <a href="dashboard_dark.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image"
+                    style="background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #312e81 100%);">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-purple-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z">
+                            </path>
+                        </svg>
+                        <p class="text-sm font-semibold text-purple-300">Dark Mode</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Dark Mode Premium</h3>
+                    <p class="text-sm text-gray-600 mb-4">Glassmorphism effects with vibrant gradients and polar charts
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">Dark
+                            Theme</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">Polar
+                            Charts</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Minimalist Light -->
+            <a href="dashboard_minimal.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image" style="background: #ffffff;">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-gray-400" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M4 6h16M4 12h16M4 18h16"></path>
+                        </svg>
+                        <p class="text-sm font-semibold text-gray-600">Minimalist</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Minimalist Light</h3>
+                    <p class="text-sm text-gray-600 mb-4">Clean white design with emphasis on data tables and simplicity
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full">Light
+                            Theme</span>
+                        <span class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">Data
+                            Tables</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Colorful Modern -->
+            <a href="dashboard_colorful.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-white" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01">
+                            </path>
+                        </svg>
+                        <p class="text-sm font-semibold text-white">Colorful</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Colorful Modern</h3>
+                    <p class="text-sm text-gray-600 mb-4">Vibrant gradients with donut, radar charts and progress rings
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-purple-100 text-purple-700 text-xs font-semibold rounded-full">Gradient
+                            BG</span>
+                        <span class="px-3 py-1 bg-pink-100 text-pink-700 text-xs font-semibold rounded-full">Donut
+                            Charts</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Corporate Professional -->
+            <a href="dashboard_corporate.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image" style="background: #f5f7fa;">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-blue-900" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4">
+                            </path>
+                        </svg>
+                        <p class="text-sm font-semibold text-blue-900">Corporate</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Corporate Professional</h3>
+                    <p class="text-sm text-gray-600 mb-4">Traditional business layout with muted colors and
+                        print-friendly design</p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-blue-100 text-blue-700 text-xs font-semibold rounded-full">Business</span>
+                        <span class="px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold rounded-full">Line
+                            Charts</span>
+                    </div>
+                </div>
+            </a>
+
+            <!-- Doctor Analytics -->
+            <a href="doctor_analytics.html" class="dashboard-card bg-white rounded-2xl overflow-hidden shadow-xl">
+                <div class="preview-image">
+                    <div class="text-center p-6">
+                        <svg class="w-16 h-16 mx-auto mb-3 text-emerald-600" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z">
+                            </path>
+                        </svg>
+                        <p class="text-sm font-semibold text-gray-600">Analytics</p>
+                    </div>
+                </div>
+                <div class="p-6">
+                    <h3 class="text-xl font-bold text-gray-900 mb-2">Doctor Analytics</h3>
+                    <p class="text-sm text-gray-600 mb-4">Detailed doctor performance metrics with patient volume trends
+                    </p>
+                    <div class="flex flex-wrap gap-2">
+                        <span
+                            class="px-3 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-full">Analytics</span>
+                        <span class="px-3 py-1 bg-indigo-100 text-indigo-700 text-xs font-semibold rounded-full">Mixed
+                            Charts</span>
+                    </div>
+                </div>
+            </a>
+
+        </div>
+
+        <!-- Footer -->
+        <div class="text-center mt-12">
+            <p class="text-white text-sm opacity-75">All dashboards use the same data with different visual
+                presentations</p>
+        </div>
+    </div>
+
+</body>
+
+</html>

@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Colorful Modern Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .colorful-card {
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .colorful-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+        }
+
+        .gradient-bg-1 {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+
+        .gradient-bg-2 {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+
+        .gradient-bg-3 {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+
+        .gradient-bg-4 {
+            background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+        }
+
+        .gradient-bg-5 {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+
+        .gradient-bg-6 {
+            background: linear-gradient(135deg, #30cfd0 0%, #330867 100%);
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                opacity: 1;
+            }
+
+            50% {
+                opacity: 0.8;
+            }
+        }
+
+        .pulse-animation {
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #f3f4f6;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen p-8">
+
+    <!-- Header -->
+    <div class="mb-8">
+        <div class="flex items-center justify-between">
+            <div>
+                <h1 class="text-4xl font-bold text-white mb-2">Colorful Modern Dashboard</h1>
+                <p class="text-purple-100 text-sm">Vibrant Executive Performance Overview</p>
+            </div>
+            <a href="index.html"
+                class="colorful-card px-6 py-3 text-sm font-semibold text-purple-600 hover:scale-105 transition-transform">
+                ← Back to Original
+            </a>
+        </div>
+    </div>
+
+    <!-- KPI Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+        <div class="colorful-card p-6 gradient-bg-1 text-white">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-sm font-medium opacity-90 mb-1">Total Clicks</p>
+            <p class="text-3xl font-bold">52K</p>
+            <p class="text-xs opacity-75 mt-2">↑ 12.5% from last month</p>
+        </div>
+
+        <div class="colorful-card p-6 gradient-bg-2 text-white">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-sm font-medium opacity-90 mb-1">Impressions</p>
+            <p class="text-3xl font-bold">1M</p>
+            <p class="text-xs opacity-75 mt-2">↑ 5.2% from last month</p>
+        </div>
+
+        <div class="colorful-card p-6 gradient-bg-3 text-white">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-sm font-medium opacity-90 mb-1">Average CTR</p>
+            <p class="text-3xl font-bold">5.2%</p>
+            <p class="text-xs opacity-75 mt-2">↑ 2.1% from last month</p>
+        </div>
+
+        <div class="colorful-card p-6 gradient-bg-4 text-white">
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-12 h-12 bg-white/20 rounded-full flex items-center justify-center">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z">
+                        </path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-sm font-medium opacity-90 mb-1">Top Performer</p>
+            <p class="text-xl font-bold">M. Muldoon</p>
+            <p class="text-xs opacity-75 mt-2">1,130 clicks</p>
+        </div>
+    </div>
+
+    <!-- Charts Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+        <!-- Donut Chart -->
+        <div class="colorful-card p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Top Doctors Distribution</h3>
+            <div class="h-80">
+                <canvas id="donutChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Radar Chart -->
+        <div class="colorful-card p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Geographic Coverage</h3>
+            <div class="h-80">
+                <canvas id="radarChart"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- Data Cards Row -->
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+        <!-- Top Doctors -->
+        <div class="colorful-card p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Top Doctors</h3>
+            <div id="doctorsList" class="space-y-3">
+            </div>
+        </div>
+
+        <!-- Top Queries -->
+        <div class="colorful-card p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Top Queries</h3>
+            <div id="queriesList" class="space-y-3">
+            </div>
+        </div>
+
+        <!-- Top Pages -->
+        <div class="colorful-card p-6">
+            <h3 class="text-xl font-bold text-gray-800 mb-4">Top Pages</h3>
+            <div id="pagesList" class="space-y-3">
+            </div>
+        </div>
+    </div>
+
+    <!-- Progress Rings -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="colorful-card p-6 text-center">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Performance Score</h3>
+            <div class="relative inline-block">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                    <circle cx="64" cy="64" r="56" stroke="url(#gradient1)" stroke-width="8" fill="none"
+                        stroke-dasharray="351.86" stroke-dashoffset="35.186" stroke-linecap="round"></circle>
+                    <defs>
+                        <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#667eea;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#764ba2;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-3xl font-bold text-gray-800">90%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="colorful-card p-6 text-center">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Engagement Rate</h3>
+            <div class="relative inline-block">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                    <circle cx="64" cy="64" r="56" stroke="url(#gradient2)" stroke-width="8" fill="none"
+                        stroke-dasharray="351.86" stroke-dashoffset="70.372" stroke-linecap="round"></circle>
+                    <defs>
+                        <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#f093fb;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#f5576c;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-3xl font-bold text-gray-800">80%</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="colorful-card p-6 text-center">
+            <h3 class="text-lg font-bold text-gray-800 mb-4">Growth Rate</h3>
+            <div class="relative inline-block">
+                <svg class="w-32 h-32 transform -rotate-90">
+                    <circle cx="64" cy="64" r="56" stroke="#e5e7eb" stroke-width="8" fill="none"></circle>
+                    <circle cx="64" cy="64" r="56" stroke="url(#gradient3)" stroke-width="8" fill="none"
+                        stroke-dasharray="351.86" stroke-dashoffset="52.779" stroke-linecap="round"></circle>
+                    <defs>
+                        <linearGradient id="gradient3" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" style="stop-color:#4facfe;stop-opacity:1" />
+                            <stop offset="100%" style="stop-color:#00f2fe;stop-opacity:1" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <div class="absolute inset-0 flex items-center justify-center">
+                    <span class="text-3xl font-bold text-gray-800">85%</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="dashboard_data.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Donut Chart
+            const ctxDonut = document.getElementById('donutChart').getContext('2d');
+            new Chart(ctxDonut, {
+                type: 'doughnut',
+                data: {
+                    labels: executiveData.topDoctors.slice(0, 6).map(d => d.name),
+                    datasets: [{
+                        data: executiveData.topDoctors.slice(0, 6).map(d => d.clicks),
+                        backgroundColor: [
+                            '#667eea',
+                            '#f093fb',
+                            '#4facfe',
+                            '#43e97b',
+                            '#fa709a',
+                            '#30cfd0'
+                        ],
+                        borderWidth: 4,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: { size: 11 },
+                                usePointStyle: true
+                            }
+                        },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    }
+                }
+            });
+
+            // Radar Chart
+            const ctxRadar = document.getElementById('radarChart').getContext('2d');
+            new Chart(ctxRadar, {
+                type: 'radar',
+                data: {
+                    labels: executiveData.cities.map(c => c.name),
+                    datasets: [{
+                        label: 'Visits',
+                        data: executiveData.cities.map(c => c.visits),
+                        backgroundColor: 'rgba(102, 126, 234, 0.2)',
+                        borderColor: '#667eea',
+                        borderWidth: 3,
+                        pointBackgroundColor: '#667eea',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2,
+                        pointRadius: 5
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: {
+                            backgroundColor: '#1f2937',
+                            padding: 12,
+                            cornerRadius: 8
+                        }
+                    },
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            grid: { color: '#e5e7eb' },
+                            ticks: { backdropColor: 'transparent' }
+                        }
+                    }
+                }
+            });
+
+            // Populate Doctors List
+            const gradients = ['gradient-bg-1', 'gradient-bg-2', 'gradient-bg-3', 'gradient-bg-4', 'gradient-bg-5', 'gradient-bg-6'];
+            const doctorsList = document.getElementById('doctorsList');
+            doctorsList.innerHTML = executiveData.topDoctors.slice(0, 6).map((d, i) => `
+                <div class="flex items-center justify-between p-3 rounded-xl ${gradients[i]} text-white">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 bg-white/20 rounded-full flex items-center justify-center font-bold">
+                            ${d.rank}
+                        </div>
+                        <div>
+                            <p class="font-semibold text-sm">${d.name.split(' ').pop()}</p>
+                            <p class="text-xs opacity-75">${d.clicks} clicks</p>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            // Populate Queries List
+            const queriesList = document.getElementById('queriesList');
+            queriesList.innerHTML = executiveData.topQueries.slice(0, 6).map((q, i) => {
+                const maxClicks = executiveData.topQueries[0].clicks;
+                const width = (q.clicks / maxClicks) * 100;
+                return `
+                    <div class="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gray-700 font-medium truncate">${q.query}</span>
+                            <span class="text-xs text-gray-900 font-bold ml-2">${q.clicks.toLocaleString()}</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full ${gradients[i % gradients.length]} rounded-full" style="width: ${width}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+
+            // Populate Pages List
+            const pagesList = document.getElementById('pagesList');
+            pagesList.innerHTML = executiveData.topPages.slice(0, 6).map((p, i) => {
+                const maxClicks = executiveData.topPages[0].clicks;
+                const width = (p.clicks / maxClicks) * 100;
+                return `
+                    <div class="p-3 bg-gray-50 rounded-xl hover:bg-gray-100 transition-colors">
+                        <div class="flex justify-between items-center mb-2">
+                            <span class="text-xs text-gray-700 font-medium truncate">${p.url}</span>
+                            <span class="text-xs text-gray-900 font-bold ml-2">${p.clicks.toLocaleString()}</span>
+                        </div>
+                        <div class="w-full h-2 bg-gray-200 rounded-full overflow-hidden">
+                            <div class="h-full ${gradients[i % gradients.length]} rounded-full" style="width: ${width}%"></div>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        });
+    </script>
+</body>
+
+</html>
