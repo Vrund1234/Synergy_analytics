@@ -1,0 +1,438 @@
+:root {
+    --bg-color: #f3f4f6;
+    /* Lighter, cooler gray */
+    --card-bg: #ffffff;
+    --text-primary: #1f2937;
+    /* Darker gray for better contrast */
+    --text-secondary: #6b7280;
+    --accent-blue: #3b82f6;
+    /* Brighter, modern blue */
+    --accent-teal: #14b8a6;
+    /* Modern teal */
+    --accent-dark: #1e293b;
+    /* Slate 800 */
+    --border-radius: 12px;
+    /* Softer corners */
+    --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+    --font-family: 'Inter', sans-serif;
+    --header-bg: #ffffff;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-color);
+    color: var(--text-primary);
+    padding: 24px;
+    -webkit-font-smoothing: antialiased;
+}
+
+.dashboard-container {
+    max-width: 1600px;
+    margin: 0 auto;
+    display: grid;
+    gap: 24px;
+    grid-template-columns: repeat(12, 1fr);
+}
+
+header {
+    grid-column: 1 / -1;
+    margin-bottom: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: var(--header-bg);
+    padding: 16px 24px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+}
+
+h1 {
+    color: var(--accent-dark);
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+}
+
+h1 span {
+    font-weight: 400;
+    color: var(--text-secondary);
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--text-secondary);
+    margin-left: 24px;
+    font-weight: 500;
+    font-size: 14px;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: var(--accent-blue);
+}
+
+.nav-links a.active {
+    color: var(--accent-blue);
+    font-weight: 600;
+}
+
+.card {
+    background: var(--card-bg);
+    border-radius: var(--border-radius);
+    padding: 20px;
+    box-shadow: var(--shadow);
+    display: flex;
+    flex-direction: column;
+    border: 1px solid rgba(229, 231, 235, 0.5);
+}
+
+.card-header {
+    font-size: 15px;
+    font-weight: 600;
+    color: var(--accent-dark);
+    margin-bottom: 16px;
+    padding-bottom: 12px;
+    border-bottom: 1px solid #f3f4f6;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+/* Specific Grid Areas for Executive Dashboard */
+.date-filter {
+    grid-column: span 3;
+}
+
+.kpi-clicks {
+    grid-column: span 3;
+}
+
+.kpi-impressions {
+    grid-column: span 3;
+}
+
+.top-doctors-perf {
+    grid-column: span 3;
+    grid-row: span 2;
+}
+
+.clicks-by-doctor {
+    grid-column: span 3;
+    grid-row: span 2;
+    height: 550px;
+}
+
+.cities-chart {
+    grid-column: span 6;
+    height: 260px;
+}
+
+.top-pages {
+    grid-column: span 6;
+}
+
+.top-queries {
+    grid-column: span 6;
+}
+
+/* KPI Styles */
+.kpi-value {
+    font-size: 42px;
+    font-weight: 800;
+    color: var(--accent-dark);
+    text-align: center;
+    margin-top: 8px;
+    letter-spacing: -0.05em;
+}
+
+.kpi-label {
+    text-align: center;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+/* Table Styles */
+.table-container {
+    overflow-y: auto;
+    flex-grow: 1;
+    max-height: 100%;
+}
+
+table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    font-size: 13px;
+}
+
+th {
+    background-color: #f8fafc;
+    color: var(--text-secondary);
+    padding: 12px;
+    text-align: left;
+    font-weight: 600;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid #f1f5f9;
+    color: var(--text-primary);
+}
+
+tr:last-child td {
+    border-bottom: none;
+}
+
+tr:hover td {
+    background-color: #f8fafc;
+}
+
+/* Date Range Picker Mock */
+.date-inputs {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 16px;
+}
+
+.date-input {
+    border: 1px solid #e5e7eb;
+    padding: 8px 12px;
+    border-radius: 6px;
+    font-size: 13px;
+    background: #f9fafb;
+    color: var(--text-secondary);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.slider-mock {
+    height: 6px;
+    background: #e5e7eb;
+    margin: 24px 12px;
+    position: relative;
+    border-radius: 3px;
+}
+
+.slider-range {
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    background: var(--accent-teal);
+    border-radius: 3px;
+}
+
+.slider-handle {
+    width: 16px;
+    height: 16px;
+    background: white;
+    border: 2px solid var(--accent-teal);
+    border-radius: 50%;
+    position: absolute;
+    top: -5px;
+    cursor: pointer;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    transition: transform 0.1s;
+}
+
+.slider-handle:hover {
+    transform: scale(1.1);
+}
+
+.handle-left {
+    left: 0;
+}
+
+.handle-right {
+    right: 0;
+}
+
+/* Chart Containers */
+.chart-container {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    min-height: 220px;
+}
+
+/* Doctor Analytics Specifics */
+.filter-bar {
+    grid-column: 1 / -1;
+    display: flex;
+    gap: 24px;
+    background: white;
+    padding: 16px 24px;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    align-items: flex-end;
+    margin-bottom: 0;
+}
+
+.filter-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.filter-group label {
+    font-size: 12px;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+}
+
+.filter-group input,
+.filter-group select {
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid #e5e7eb;
+    background-color: #f9fafb;
+    font-family: var(--font-family);
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.filter-group input:focus,
+.filter-group select:focus {
+    outline: none;
+    border-color: var(--accent-blue);
+    box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.1);
+}
+
+.patient-volume {
+    grid-column: span 4;
+    height: 420px;
+}
+
+.doctor-ranks {
+    grid-column: span 8;
+    height: 420px;
+}
+
+.efficiency-trends {
+    grid-column: span 4;
+    height: 380px;
+}
+
+.satisfaction-scores {
+    grid-column: span 4;
+    height: 380px;
+    display: flex;
+    flex-direction: column;
+}
+
+.revenue-treemap {
+    grid-column: span 4;
+    height: 380px;
+}
+
+/* Donut Charts Layout */
+.donuts-container {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-grow: 1;
+    padding: 20px 0;
+}
+
+.donut-wrapper {
+    width: 45%;
+    text-align: center;
+    position: relative;
+}
+
+.donut-label {
+    margin-top: 16px;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/* Treemap Simulation using Grid */
+.treemap-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 1fr 1fr 1fr;
+    gap: 4px;
+    height: 100%;
+    width: 100%;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+.treemap-item {
+    background: var(--accent-teal);
+    color: white;
+    padding: 16px;
+    font-size: 13px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    transition: filter 0.2s;
+}
+
+.treemap-item:hover {
+    filter: brightness(1.1);
+}
+
+.tm-large {
+    grid-row: span 2;
+    background-color: #0f766e;
+}
+
+/* Darker teal */
+.tm-medium {
+    background-color: #1e293b;
+}
+
+/* Slate 800 */
+.tm-small {
+    background-color: #3b82f6;
+}
+
+/* Blue 500 */
+
+.tm-value {
+    font-weight: 700;
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+/* Bottom Tables Container */
+.bottom-tables-container {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    grid-column: 1 / -1;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background-color: #cbd5e1;
+    border-radius: 20px;
+    border: 2px solid transparent;
+    background-clip: content-box;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background-color: #94a3b8;
+}
